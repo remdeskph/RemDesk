@@ -329,7 +329,7 @@ async function sfSaveFailed(e) {
   if (!META || META.store !== "drive" || !sfLocalOK()) return false;
   if (!(!navigator.onLine || e instanceof TypeError || /Failed to fetch|NetworkError|Load failed/i.test(e.message || ""))) return false;
   try { await sfCacheWrite(BOOK, true); SAF.pending = true; SAF.hasCache = true; } catch (x) { return false; }
-  keepDraft(); setSaveStatus("âš  Unable to save: you are offline. Your changes are kept on this device and upload when you are back online (you may need to reconnect)."); sfBanner(); return true;
+  keepDraft(); setSaveStatus("⚠ Unable to save: you are offline. Your changes are kept on this device and upload when you are back online (you may need to reconnect)."); sfBanner(); return true;
 }
 function sfAfterLoad() {
   try { if (typeof stAfterLoad === "function") stAfterLoad(); if (typeof lfRefresh === "function") lfRefresh(); SAF.lastSync = Date.now(); sfMaybeSnap(); sfRefreshUsage(); sfBanner(); if (SAF.reloadDirty) { SAF.reloadDirty = false; markDirty(); } } catch (e) { /* ignore */ }

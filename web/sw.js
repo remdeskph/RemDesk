@@ -5,7 +5,7 @@
    * Network first: when online you always get the newest version of the app (so an update is never hidden behind an old copy).
      The saved copy is used only when the network fails.
    * The big offline OCR engine (/vendor/tesseract) is left to the browser's normal cache, not stored here. */
-const CACHE = "remdesk-shell-v15";
+const CACHE = "remdesk-shell-v16";
 const SHELL = ["./", "index.html", "style.css", "app.webmanifest", "icons/icon192.png", "icons/icon512.png"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });

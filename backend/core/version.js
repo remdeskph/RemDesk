@@ -2,7 +2,7 @@
 // Edit this file for EVERY release (scripts/build-pages.mjs refuses to build if you forget; tests/remdesk-release.js checks it too).
 //  1. Bump APP_VERSION and add a new entry at the TOP of RELEASES (newest first).
 //  2. If the release needs a database change, add supabase/upgrade-<id>.sql (additive only) and list it in MIGRATIONS (oldest first).
-export const APP_VERSION = "2026.12.16";
+export const APP_VERSION = "2026.12.17";
 export const BACKEND_VERSION = APP_VERSION;   // website and API ship together from one repository; the admin screen still shows both, because a stale browser tab can run the old website against the new API
 
 // Every database update the code expects, oldest first. Each file ends by recording its id in app.schema_migrations
@@ -16,6 +16,11 @@ export const MIGRATIONS = [
 ];
 
 export const RELEASES = [
+  { version: "2026.12.17", date: "2026-12-19", title: "Text encoding clean-up", changes: [
+    "Fixed garbled characters that appeared in place of dashes, dots, quotes, the peso sign and ticks, by restoring the website files with correct UTF-8 text.",
+    "Fixed the warning sign in the \"Unable to save: you are offline\" message.",
+    "Phones and tablets: the header no longer drifts apart on short pages, and the floating Notebook button no longer covers the last lines of a page."
+  ], migrations: [] },
   { version: "2026.12.16", date: "2026-12-18", title: "Use one device until Google Drive is live", changes: [
     "A banner on every page tells students to use RemDesk on one device: the notebook is saved on that device only and does not appear on other phones or computers until Google Drive storage goes live. It offers Download a backup and Why?, and can be hidden for a day.",
     "Right after sign-up the storage window asks students to save on This device for now. This device is Recommended and listed first; Google Drive shows Coming soon and cannot be picked.",

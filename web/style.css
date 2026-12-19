@@ -816,3 +816,31 @@ button.btn:disabled,.auth-go:disabled{opacity:.5;cursor:not-allowed}
 .syncx{background:none;border:0;color:var(--muted);font-size:16px;cursor:pointer;padding:4px 8px;border-radius:8px}.syncx:hover{background:rgba(0,0,0,.08)}
 .lf-tip{margin:10px 0;padding:12px 14px;border-radius:14px;background:color-mix(in srgb,#f0a020 16%,var(--panel));border:1.5px solid #f0a020;font-size:14px;line-height:1.5}.lf-tip[hidden]{display:none}
 .tag.soon{background:#eef0f7;color:#5d6584}.card.opt.lf-off{opacity:.65}.card.opt button:disabled{opacity:.55;cursor:not-allowed}
+
+/* ---- Phones: short pages no longer stretch the header apart, and the floating Notebook button no longer sits on top of the last lines of a page ---- */
+@media(max-width:900px){
+  .shell{align-content:start;padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
+}
+
+/* RemDesk Windows download card */
+.windows-download-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin: 16px 0;
+  padding: 20px;
+  border: 1px solid var(--line, #dedee5);
+  border-radius: 16px;
+  background: var(--card, #ffffff);
+}
+.windows-download-card h2 {
+  margin: 0 0 6px;
+  font-size: 17px;
+}
+.windows-download-card p {
+  margin: 0;
+  color: var(--muted, #666666);
+  font-size: 13px;
+}
